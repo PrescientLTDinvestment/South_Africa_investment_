@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescient Investment Group | South Africa</title>
+    <style>
+        :root {
+            --primary-blue: #0a2342;
+            --gold: #c5a059;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text-dark: #333;
+            --whatsapp-green: #25D366;
+            --submit-green: #00c853;
+        } 
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        } 
+
+        nav {
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        } 
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        } 
+
+        nav button.active {
+            border-bottom: 3px solid var(--gold);
+            color: var(--gold);
+        } 
+
+        header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 2.5rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+        } 
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 1.5rem;
+        } 
+
+        .page { display: none; animation: fadeIn 0.5s ease-in; }
+        .page.active { display: block; } 
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } } 
+
+        .info-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            border-top: 4px solid var(--gold);
+        } 
+
+        .highlight-box {
+            background: #f0f4f8;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-blue);
+            margin: 1rem 0;
+        } 
+
+        .return-item {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            border-left: 4px solid var(--gold);
+        } 
+
+        .live-comments {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 10px;
+        } 
+
+        #comment-box {
+            height: 220px;
+            overflow-y: hidden;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 10px;
+        } 
+
+        .comment {
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            border-left: 4px solid var(--submit-green);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 20px auto;
+            background: var(--primary-blue);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        } 
+
+        .form-container h3 { text-align: center; color: var(--gold); margin-bottom: 20px; }
+
+        .form-container input {
+            width: 100%; padding: 12px; margin-top: 15px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; font-size: 1rem;
+        } 
+
+        .result-box {
+            background: rgba(255,255,255,0.15);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px dashed var(--gold);
+            display: none;
+            text-align: center;
+        }
+
+        .form-container button {
+            width: 100%; padding: 15px; margin-top: 20px; background: var(--submit-green); border: none; color: white; font-weight: bold; cursor: pointer; border-radius: 8px; font-size: 1.1rem; transition: 0.3s;
+        } 
+
+        .form-container button:hover { background: #00a343; transform: scale(1.02); }
+
+        .wa-btn {
+            display: block; text-align: center; margin-top: 15px; padding: 12px; background: var(--whatsapp-green); color: white; text-decoration: none; border-radius: 8px; font-weight: bold;
+        } 
+
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 2.5rem 1rem;
+            margin-top: 3rem;
+        } 
+
+        .footer-grid {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            font-size: 0.8rem;
+        } 
+
+        .footer-grid h4 {
+            color: var(--gold);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        } 
+
+        .footer-grid p { margin: 5px 0; color: #d1d8db; }
+
+    </style>
+</head>
+<body> 
+
+<nav>
+    <button onclick="showPage('home')" id="btn-home" class="active">Home</button>
+    <button onclick="showPage('apply')" id="btn-apply">Start Investing</button>
+</nav> 
+
+<header>
+    <h1>PRESCIENT INVESTMENT COMPANY</h1>
+    <p>South Africa - Reliable & Trusted Since 2026</p>
+</header> 
+
+<div class="container"> 
+
+    <div id="home" class="page active">
+        <section class="info-card">
+            <h3>Grow Your Wealth With Experts</h3>
+            <p>At Prescient Investment Company, we provide secure investment opportunities for South Africans. Your funds are managed with 100% transparency and guaranteed protection.</p>
+            
+            <div class="highlight-box">
+                <strong>Key Investment Rules:</strong><br>
+                • Minimum: <strong>R4,500</strong><br>
+                • Your Profit Share: <strong>90%</strong><br>
+                • Service Fee: <strong>10%</strong>
+            </div> 
+
+            <h4>Standard Packages:</h4>
+            <div class="return-item">R4,500 Investment ➔ <strong>R60,000 Profit</strong> (4 Days)</div> 
+            <div class="return-item">R9,000 Investment ➔ <strong>R120,000 Profit</strong> (8 Days)</div> 
+            <div class="return-item">R13,500 Investment ➔ <strong>R180,000 Profit</strong> (12 Days)</div>
+        </section> 
+
+        <h4 style="margin-left: 5px;">Success Stream 🟢</h4>
+        <div class="live-comments">
+            <div id="comment-box"></div>
+        </div>
+    </div> 
+
+    <div id="apply" class="page">
+        <div class="form-container">
+            <h3>Investment Application</h3>
+            <form id="investForm">
+                <input type="text" id="userName" placeholder="Your Full Name" required>
+                <input type="number" id="investAmount" placeholder="Amount (e.g., 4500)" required oninput="calculateReturn()">
+                <input type="tel" id="userPhone" placeholder="WhatsApp Number" required>
+                
+                <div id="resultDisplay" class="result-box">
+                    <span id="profitText" style="font-weight:bold; color: #ffeb3b; font-size: 1.1rem;"></span><br>
+                    <small id="daysText" style="color: #fff;"></small>
+                </div>
+
+                <button type="submit">Submit via WhatsApp</button>
+            </form>
+            <a class="wa-btn" href="https://wa.me/27713237572">Chat with an Agent</a>
+        </div>
+    </div> 
+
+</div> 
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>Cape Town Office</h4>
+            <p>Block B, Steenberg Office Park</p>
+            <p>Westlake, Cape Town, 7945</p>
+        </div>
+        <div>
+            <h4>Contact Us</h4>
+            <p>WhatsApp: 0632050007</p>
+            <p>Email: info@prescientinvestment.org</p>
+            <p>☎️ +27 21 700 3600</p>
+        </div>
+        <div>
+            <h4>Trust & Security</h4>
+            <p>&copy; 2026 Prescient Group</p>
+            <p>Verified Transactions: 100%</p>
+        </div>
+    </div>
+</footer> 
+
+<script>
+    // PAGE NAVIGATION
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        document.getElementById('btn-' + pageId).classList.add('active');
+        window.scrollTo(0,0);
+    } 
+
+    // CALCULATOR: Mali leyi alavaku ku vekisa yinwu komba profit na masiku
+    function calculateReturn() {
+        const amount = parseFloat(document.getElementById('investAmount').value);
+        const resultBox = document.getElementById('resultDisplay');
+        const profitText = document.getElementById('profitText');
+        const daysText = document.getElementById('daysText');
+
+        if (amount >= 4500) {
+            resultBox.style.display = 'block';
+            let profit = 0;
+            let days = "";
+
+            if (amount < 9000) {
+                profit = 60000;
+                days = "4 Days";
+            } else if (amount < 13500) {
+                profit = 120000;
+                days = "8 Days";
+            } else {
+                profit = 180000;
+                days = "12 Days";
+            }
+            profitText.innerText = "Estimated Profit: R" + profit.toLocaleString();
+            daysText.innerText = "Payout Period: " + days;
+        } else {
+            resultBox.style.display = 'none';
+        }
+    }
+
+    // FORM SUBMISSION: Yi ya straight ka WhatsApp
+    document.getElementById('investForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('userName').value;
+        const amount = document.getElementById('investAmount').value;
+        const phone = document.getElementById('userPhone').value;
+        const profitDesc = document.getElementById('profitText').innerText;
+        const dayDesc = document.getElementById('daysText').innerText;
+
+        const myNumber = "0632050007"; 
+        const message = `*PRESCIENT INVESTMENT APPLICATION*%0A%0A` +
+                        `*Client Name:* ${name}%0A` +
+                        `*Investment:* R${amount}%0A` +
+                        `*WhatsApp:* ${phone}%0A%0A` +
+                        `*Target ${profitDesc}*%0A` +
+                        `*Target ${dayDesc}*`;
+
+        window.open(`https://wa.me/${myNumber}?text=${message}`, '_blank');
+    });
+
+    // SUCCESS STREAM: Mavito yo hambana (No immediate repeats)
+    const clientData = [
+        { name: "Tinyiko Maluleke", msg: "Inkomu! Mali ya mina yi fikile hi 4 days." },
+        { name: "Johan van der Merwe", msg: "R60,000 payout received. Baie dankie!" },
+        { name: "Sipho Dlamini", msg: "Ngiyabonga! Imali ifikile namhlanje." },
+        { name: "Bradley Myburgh", msg: "100% legit. My R180k payout was successful." },
+        { name: "Musa Baloyi", msg: "Khensani swinene, ndzi amukele mali ya mina." },
+        { name: "Lerato Mokoena", msg: "Ke amogetse tshelete. Tshebeletso e a tshepega." },
+        { name: "Sarah Jenkins", msg: "Fast and secure. Got my profit in 8 days." },
+        { name: "Ndivhuwo Mudau", msg: "Ndo wana tshelede yanga. Ndivhuwa!" },
+        { name: "Thabo Molefe", msg: "Service yenu iyashisa! Thank you for the R120k." },
+        { name: "Dumwani Chauke", msg: "Mali yi nghenile! Ni ta tlhela ni vekisa." }
+    ]; 
+
+    let usedIndices = [];
+
+    function addComment() {
+        const box = document.getElementById('comment-box');
+        
+        if (usedIndices.length >= clientData.length) usedIndices = [];
+
+        let randomIndex;
+        do {
+            randomIndex = Math.floor(Math.random() * clientData.length);
+        } while (usedIndices.includes(randomIndex));
+
+        usedIndices.push(randomIndex);
+        const client = clientData[randomIndex]; 
+        const timeAgo = Math.floor(Math.random() * 10) + 1;
+
+        const div = document.createElement('div');
+        div.className = 'comment';
+        div.innerHTML = `<strong>${client.name}</strong>: ${client.msg} <br>
+                         <small style="color:green; font-size:10px;">✓ Verified • ${timeAgo}m ago</small>`;
+        
+        box.prepend(div);
+        if(box.children.length > 5) box.removeChild(box.lastChild);
+    } 
+
+    // Initial load
+    for(let i=0; i<3; i++) setTimeout(addComment, i * 800);
+    // Refresh every 6 seconds
+    setInterval(addComment, 6000);
+</script> 
+
+</body>
+</html>
