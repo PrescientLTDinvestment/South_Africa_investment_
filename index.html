@@ -278,7 +278,7 @@
         window.scrollTo(0,0);
     } 
 
-    // CALCULATOR: Mali leyi alavaku ku vekisa yinwu komba profit na masiku
+    // CALCULATOR: Swi hlayela hi ku kongoma (Straight calculation)
     function calculateReturn() {
         const amount = parseFloat(document.getElementById('investAmount').value);
         const resultBox = document.getElementById('resultDisplay');
@@ -287,21 +287,15 @@
 
         if (amount >= 4500) {
             resultBox.style.display = 'block';
-            let profit = 0;
-            let days = "";
+            
+            // Calculation logic: R4500 yields R60000 (Ratio of 13.333)
+            let profit = Math.floor(amount * 13.3333);
+            
+            // Days logic: 1 day per R1125 invested (4 days for R4500)
+            let days = Math.ceil(amount / 1125);
 
-            if (amount < 9000) {
-                profit = 60000;
-                days = "4 Days";
-            } else if (amount < 13500) {
-                profit = 120000;
-                days = "8 Days";
-            } else {
-                profit = 180000;
-                days = "12 Days";
-            }
             profitText.innerText = "Estimated Profit: R" + profit.toLocaleString();
-            daysText.innerText = "Payout Period: " + days;
+            daysText.innerText = "Payout Period: " + days + " Days";
         } else {
             resultBox.style.display = 'none';
         }
@@ -327,7 +321,7 @@
         window.open(`https://wa.me/${myNumber}?text=${message}`, '_blank');
     });
 
-    // SUCCESS STREAM: Mavito yo hambana (No immediate repeats)
+    // SUCCESS STREAM
     const clientData = [
         { name: "Tinyiko Maluleke", msg: "Inkomu! Mali ya mina yi fikile hi 4 days." },
         { name: "Johan van der Merwe", msg: "R60,000 payout received. Baie dankie!" },
@@ -366,9 +360,7 @@
         if(box.children.length > 5) box.removeChild(box.lastChild);
     } 
 
-    // Initial load
     for(let i=0; i<3; i++) setTimeout(addComment, i * 800);
-    // Refresh every 6 seconds
     setInterval(addComment, 6000);
 </script> 
 
